@@ -1,0 +1,97 @@
+/* /client/src/index.css */
+
+/* ✅ Import fonts FIRST */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap');
+
+/* ✅ Tailwind core layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌈 THEME VARIABLES */
+@layer base {
+  :root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+    --glass: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --gradient-bg: conic-gradient(from 90deg at 50% 50%, #f8fafc 0deg, #e0f7fa 360deg);
+  }
+
+  .dark {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border: #334155;
+    --glass: rgba(30, 41, 59, 0.3);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --gradient-bg: conic-gradient(from 90deg at 50% 50%, #0f172a 0deg, #1e293b 360deg);
+  }
+
+  html {
+    @apply scroll-smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen;
+    margin: 0;
+    padding: 0;
+    background-image: var(--gradient-bg);
+    background-attachment: fixed;
+    background-size: cover;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    @apply bg-blue-500 text-white;
+  }
+
+  .prose img {
+    @apply rounded-lg shadow-md resize;
+  }
+}
+
+/* ⚙️ COMPONENT STYLES */
+@layer components {
+  .container-max {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply p-5 rounded-xl border transition-all duration-200 hover:shadow-lg;
+    background-color: var(--bg-secondary);
+    border-color: var(--border);
+  }
+
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 hover:scale-105 active:scale-95;
+  }
+
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent border border-[var(--border)] hover:bg-[var(--bg-secondary)];
+  }
+}
